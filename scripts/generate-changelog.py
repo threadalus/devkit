@@ -59,7 +59,7 @@ release = load_release_version()
 CommitMessage = release.CommitMessage
 
 RELEASES_MARKER = "<!-- changelog:releases -->"
-DEFAULT_REPO = "Artic0din/devkit"
+DEFAULT_REPO = "threadalus/devkit"
 NO_CHANGES = "General maintenance and stability improvements."
 RELEASE_TIMEZONE = ZoneInfo("Australia/Melbourne")
 PR_SUFFIX = re.compile(r"(?:\s*\(#\d+\))+\s*$")

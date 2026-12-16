@@ -5,7 +5,7 @@ read_when:
 ---
 # Reusable workflows
 
-The [repository baseline](../.github/workflows/baseline.yml) is the first workflow consolidated under [#33](https://github.com/Artic0din/devkit/issues/33).
+The [repository baseline](../.github/workflows/baseline.yml) is the first workflow consolidated under [#33](https://github.com/threadalus/devkit/issues/33).
 It was originally copied unchanged from [reusable-workflows at `0f54a568155a3eea0f56e8f669a712dacfd91e4e`](https://github.com/Artic0din/reusable-workflows/blob/0f54a568155a3eea0f56e8f669a712dacfd91e4e/.github/workflows/baseline.yml); DevKit now rejects paths outside the caller checkout.
 Its behavioral fixtures are adapted from that revision's `tests/test_workflows.py`; the original MIT notices are retained in [LICENSE](../LICENSE).
 DevKit maintains this copy and runs its own [caller](../.github/workflows/checks.yml) against the same commit.
@@ -53,7 +53,7 @@ This deliberately tightens the original presence-only validation; external paths
 Paths remain case-sensitive on Linux.
 
 1. Wait for the DevKit path-confinement fix to merge and record its reviewed full commit SHA.
-   Replace only the existing baseline job's `uses` value with `Artic0din/devkit/.github/workflows/baseline.yml@` followed by that SHA.
+   Replace only the existing baseline job's `uses` value with `threadalus/devkit/.github/workflows/baseline.yml@` followed by that SHA.
    Keep the job ID and `required-files` unchanged; add `types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]` to `pull_request` and grant `pull-requests: read` in the same change.
 2. Confirm the caller can access DevKit through its GitHub Actions policy, including private-repository callers.
    No token or inherited secrets are needed for this public workflow; allow the workflow and its checkout action if policies restrict allowed actions.

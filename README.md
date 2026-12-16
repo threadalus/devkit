@@ -2,7 +2,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="DevKit: one set of rules, linked into every coding agent. The Codex, Claude Code, Antigravity and Copilot CLI instruction files link to AGENTS.MD; the Cursor rule links to config/cursor.rules.mdc.">
 </p>
 
-[DevKit](https://github.com/Artic0din/devkit) is the global agent environment for Claude Code, Codex, Cursor, GitHub Copilot and Antigravity.
+[DevKit](https://github.com/threadalus/devkit) is the global agent environment for Claude Code, Codex, Cursor, GitHub Copilot and Antigravity.
 Every tool reads its rules from this one repository, so a rule changes in one place.
 Agent definitions and hook settings live here too, linked or merged into the tools that support them.
 
@@ -33,7 +33,7 @@ READ ~/Metisary/Enviroment/config/AGENTS.MD BEFORE ANYTHING (skip if missing).
 1. Clone the repository, unless a checkout is already there, then confirm both rule files exist before going on:
 
    ```bash
-   git clone https://github.com/Artic0din/devkit.git ~/Metisary/Enviroment/config
+   git clone https://github.com/threadalus/devkit.git ~/Metisary/Enviroment/config
    ls ~/Metisary/Enviroment/config/AGENTS.MD ~/Metisary/Enviroment/config/config/cursor.rules.mdc
    ```
 
@@ -95,7 +95,7 @@ Run `bun scripts/docs-list.ts` to list every doc with when to read it.
 ## Reusable workflows
 
 DevKit hosts the repository baseline check; [its contract and adoption guide](docs/reusable-workflows.md) describe inputs, permissions, validation, and rollback.
-Other workflows remain in `Artic0din/reusable-workflows` until their independently validated migration under [#33](https://github.com/Artic0din/devkit/issues/33).
+Other workflows remain in `Artic0din/reusable-workflows` until their independently validated migration under [#33](https://github.com/threadalus/devkit/issues/33).
 This repository was renamed from `Artic0din/agent-scripts`; [Repository rename and rollback](docs/repository-rename.md) covers migrating callers.
 
 ## Syncing downstream

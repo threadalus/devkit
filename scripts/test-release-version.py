@@ -37,7 +37,7 @@ class ClassifyCommitTest(unittest.TestCase):
             'Revert "feat(hooks): add guard"': Bump.PATCH,
             "feat!: drop the legacy sweep flags": Bump.MAJOR,
             "fix(hooks)!: change the hook exit codes": Bump.MAJOR,
-            "Merge pull request #5 from Artic0din/devkit": Bump.NONE,
+            "Merge pull request #5 from threadalus/devkit": Bump.NONE,
             "update readme": Bump.NONE,
             "feat:missing space": Bump.NONE,
         }

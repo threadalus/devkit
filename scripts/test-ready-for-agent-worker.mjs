@@ -197,7 +197,7 @@ test("detectHumanIntervention catches edited human comments and unrecorded repli
     reviews: [{ id: "rev-bot", authorLogin: "sourcery-ai", state: "COMMENTED", body: "nit" }],
     issueComments: [
       { id: "c-bot", authorLogin: "plaintext-review", body: "summary" },
-      { id: "c-wf", authorLogin: "Artic0din", body: "Local validation evidence" },
+      { id: "c-wf", authorLogin: "threadalus", body: "Local validation evidence" },
     ],
     reviewThreads: [
       {
@@ -206,7 +206,7 @@ test("detectHumanIntervention catches edited human comments and unrecorded repli
         rootCommentId: "rc-1",
         comments: [
           { id: "rc-1", authorLogin: "sourcery-ai", body: "nit" },
-          { id: "rc-wf-reply", authorLogin: "Artic0din", body: "Fixed" },
+          { id: "rc-wf-reply", authorLogin: "threadalus", body: "Fixed" },
         ],
       },
     ],
@@ -224,7 +224,7 @@ test("detectHumanIntervention catches edited human comments and unrecorded repli
         rootCommentId: "rc-1",
         comments: [
           { id: "rc-1", authorLogin: "sourcery-ai", body: "nit" },
-          { id: "rc-human-reply", authorLogin: "Artic0din", body: "Looks fine" },
+          { id: "rc-human-reply", authorLogin: "threadalus", body: "Looks fine" },
         ],
       },
     ],
@@ -242,7 +242,7 @@ test("detectHumanIntervention catches edited human comments and unrecorded repli
         rootCommentId: "rc-1",
         comments: [
           { id: "rc-1", authorLogin: "sourcery-ai", body: "nit" },
-          { id: "rc-human-reply", authorLogin: "Artic0din", body: "STOP do not merge yet" },
+          { id: "rc-human-reply", authorLogin: "threadalus", body: "STOP do not merge yet" },
         ],
       },
     ],

@@ -4,7 +4,7 @@ CLI tools installed on Ryan's Macs that agents reach for directly. Skills own th
 file is only the map of what exists and where the workflow lives.
 
 ## gh
-GitHub CLI for PRs, issues, CI, releases. Authenticated as `Artic0din`.
+GitHub CLI for PRs, issues, CI, releases. Authenticated as `threadalus`.
 
 **Usage**: `gh help`
 

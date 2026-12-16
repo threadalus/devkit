@@ -93,7 +93,7 @@ class NoiseTest(unittest.TestCase):
             "fix(ci): patch CVE-2026-1234 in fixture tooling",
             "fix(docs): fix broken link",
             "perf(test): speed up fixture setup",
-            "Merge pull request #5 from Artic0din/devkit",
+            "Merge pull request #5 from threadalus/devkit",
             "docs(changelog): record v1.0.0 release notes",
             "update readme",
         ]
@@ -197,53 +197,53 @@ class TechnicalChangelogTest(unittest.TestCase):
             Commit("ci(release): add deploy key (#19)", "", "aaaaaaaa"),
             Commit("Update README.md", "", "bbbbbbbb"),
             Commit("docs(changelog): record v0.4.0 release notes (#20)", "", "cccccccc"),
-            Commit("Merge pull request #21 from Artic0din/devkit", "", "dddddddd"),
+            Commit("Merge pull request #21 from threadalus/devkit", "", "dddddddd"),
         ]
         rendered = changelog.build_technical_changelog("0.5.0", "2026-11-25", commits).changelog_entry()
         self.assertIn("## [0.5.0] - 2026-11-25\n", rendered)
         expected_pairs = (
             (
                 "### Breaking Changes",
-                "- Pass --days instead of --age ([#10](https://github.com/Artic0din/devkit/pull/10), [`11111111`](https://github.com/Artic0din/devkit/commit/11111111))",
+                "- Pass --days instead of --age ([#10](https://github.com/threadalus/devkit/pull/10), [`11111111`](https://github.com/threadalus/devkit/commit/11111111))",
             ),
             (
                 "### Features",
-                "- Drop the legacy sweep flags ([#10](https://github.com/Artic0din/devkit/pull/10), [`11111111`](https://github.com/Artic0din/devkit/commit/11111111))\n"
-                "- **Fleet**: Add skew report ([#11](https://github.com/Artic0din/devkit/pull/11), [`22222222`](https://github.com/Artic0din/devkit/commit/22222222))",
+                "- Drop the legacy sweep flags ([#10](https://github.com/threadalus/devkit/pull/10), [`11111111`](https://github.com/threadalus/devkit/commit/11111111))\n"
+                "- **Fleet**: Add skew report ([#11](https://github.com/threadalus/devkit/pull/11), [`22222222`](https://github.com/threadalus/devkit/commit/22222222))",
             ),
             (
                 "### Performance",
-                "- **Sweep**: Cache worktree scan ([#12](https://github.com/Artic0din/devkit/pull/12), [`33333333`](https://github.com/Artic0din/devkit/commit/33333333))",
+                "- **Sweep**: Cache worktree scan ([#12](https://github.com/threadalus/devkit/pull/12), [`33333333`](https://github.com/threadalus/devkit/commit/33333333))",
             ),
             (
                 "### Security",
-                "- Redact tokens ([#13](https://github.com/Artic0din/devkit/pull/13), [`44444444`](https://github.com/Artic0din/devkit/commit/44444444))",
+                "- Redact tokens ([#13](https://github.com/threadalus/devkit/pull/13), [`44444444`](https://github.com/threadalus/devkit/commit/44444444))",
             ),
             (
                 "### Fixes",
-                "- **CI**: Stop flaky runner ([#14](https://github.com/Artic0din/devkit/pull/14), [`55555555`](https://github.com/Artic0din/devkit/commit/55555555))",
+                "- **CI**: Stop flaky runner ([#14](https://github.com/threadalus/devkit/pull/14), [`55555555`](https://github.com/threadalus/devkit/commit/55555555))",
             ),
             (
                 "### Refactors & Maintenance",
-                "- **Hooks**: Simplify guard ([#15](https://github.com/Artic0din/devkit/pull/15), [`66666666`](https://github.com/Artic0din/devkit/commit/66666666))\n"
-                "- **Dependencies**: Bump bun types ([#16](https://github.com/Artic0din/devkit/pull/16), [`77777777`](https://github.com/Artic0din/devkit/commit/77777777))",
+                "- **Hooks**: Simplify guard ([#15](https://github.com/threadalus/devkit/pull/15), [`66666666`](https://github.com/threadalus/devkit/commit/66666666))\n"
+                "- **Dependencies**: Bump bun types ([#16](https://github.com/threadalus/devkit/pull/16), [`77777777`](https://github.com/threadalus/devkit/commit/77777777))",
             ),
             (
                 "### Tests",
-                "- **Fleet**: Add skew regression ([#17](https://github.com/Artic0din/devkit/pull/17), [`88888888`](https://github.com/Artic0din/devkit/commit/88888888))",
+                "- **Fleet**: Add skew regression ([#17](https://github.com/threadalus/devkit/pull/17), [`88888888`](https://github.com/threadalus/devkit/commit/88888888))",
             ),
             (
                 "### Documentation",
-                "- **README**: Update fleet overview ([#18](https://github.com/Artic0din/devkit/pull/18), [`99999999`](https://github.com/Artic0din/devkit/commit/99999999))\n"
-                "- **CHANGELOG**: Record v0.4.0 release notes troubleshooting ([#22](https://github.com/Artic0din/devkit/pull/22), [`eeeeeeee`](https://github.com/Artic0din/devkit/commit/eeeeeeee))",
+                "- **README**: Update fleet overview ([#18](https://github.com/threadalus/devkit/pull/18), [`99999999`](https://github.com/threadalus/devkit/commit/99999999))\n"
+                "- **CHANGELOG**: Record v0.4.0 release notes troubleshooting ([#22](https://github.com/threadalus/devkit/pull/22), [`eeeeeeee`](https://github.com/threadalus/devkit/commit/eeeeeeee))",
             ),
             (
                 "### CI",
-                "- **Releases**: Add deploy key ([#19](https://github.com/Artic0din/devkit/pull/19), [`aaaaaaaa`](https://github.com/Artic0din/devkit/commit/aaaaaaaa))",
+                "- **Releases**: Add deploy key ([#19](https://github.com/threadalus/devkit/pull/19), [`aaaaaaaa`](https://github.com/threadalus/devkit/commit/aaaaaaaa))",
             ),
             (
                 "### Other Changes",
-                "- Update README.md ([`bbbbbbbb`](https://github.com/Artic0din/devkit/commit/bbbbbbbb))",
+                "- Update README.md ([`bbbbbbbb`](https://github.com/threadalus/devkit/commit/bbbbbbbb))",
             ),
         )
         for heading, bullets in expected_pairs:
@@ -267,7 +267,7 @@ class TechnicalChangelogTest(unittest.TestCase):
             rendered,
         )
         self.assertNotIn("### Features", rendered)
-        self.assertNotIn("Artic0din/devkit", rendered)
+        self.assertNotIn("threadalus/devkit", rendered)
 
 
 def user_notes(*commits, bodies=None):
@@ -1059,7 +1059,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
                 '  if [[ "${4:-}" == "--json" ]]; then jq -r "${7}" <<< "${RELEASE_JSON}"; fi\n'
                 "  exit 0\n"
                 "fi\n"
-                'if [[ "${1:-}" == "api" && "${2:-}" == repos/Artic0din/devkit/pulls/* ]]; then\n'
+                'if [[ "${1:-}" == "api" && "${2:-}" == repos/threadalus/devkit/pulls/* ]]; then\n'
                 '  printf "%s\\n" "$*" >> "${GH_API_LOG}"\n'
                 '  [[ "${3:-} ${4:-}" == "--jq .body // \\"\\"" && -f "${PR_BODIES}/${2##*/}.md" ]] || exit 1\n'
                 '  cat "${PR_BODIES}/${2##*/}.md"\n'
@@ -1088,7 +1088,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
                 "GIT_COMMITTER_NAME": "Test",
                 "GIT_COMMITTER_EMAIL": "test@example.com",
                 "GH_TOKEN": "test-token",
-                "GH_REPO": "Artic0din/devkit",
+                "GH_REPO": "threadalus/devkit",
                 "GH_LOG": str(gh_log),
                 "GH_API_LOG": str(gh_api_log),
                 "PR_BODIES": str(pr_bodies),
@@ -1158,7 +1158,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
             self.assertIn("## Fixed\n\n- Stop a crash\n", notes_text, "an unreadable PR falls back to its commit")
             self.assertIn("::warning::Could not read PR #6", publish_run.stdout)
             self.assertEqual(
-                ['api repos/Artic0din/devkit/pulls/5 --jq .body // ""', 'api repos/Artic0din/devkit/pulls/6 --jq .body // ""'],
+                ['api repos/threadalus/devkit/pulls/5 --jq .body // ""', 'api repos/threadalus/devkit/pulls/6 --jq .body // ""'],
                 gh_api_log.read_text(encoding="utf-8").splitlines(),
             )
             self.assertNotIn("- Old bug", notes_text)
@@ -1166,7 +1166,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
             self.assertNotIn("## Install", notes_text)
             self.assertTrue(
                 notes_text.endswith(
-                    "\n\nFull technical details in [CHANGELOG.md](https://github.com/Artic0din/devkit/blob/main/CHANGELOG.md).\n"
+                    "\n\nFull technical details in [CHANGELOG.md](https://github.com/threadalus/devkit/blob/main/CHANGELOG.md).\n"
                 ),
                 notes_text,
             )
@@ -1207,8 +1207,8 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
             git(work, "checkout", "--quiet", "--detach", target_sha)
 
             # The job's checkout points origin at GitHub over HTTPS; route that URL into the local bare origin.
-            git(work, "remote", "set-url", "origin", "https://github.com/Artic0din/devkit.git")
-            git(work, "config", f"url.{origin}.insteadOf", "https://github.com/Artic0din/devkit.git")
+            git(work, "remote", "set-url", "origin", "https://github.com/threadalus/devkit.git")
+            git(work, "config", f"url.{origin}.insteadOf", "https://github.com/threadalus/devkit.git")
 
             changelog_temp = root / "changelog-temp"
             changelog_temp.mkdir()
@@ -1220,7 +1220,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
                 "PREVIOUS_SHA": outputs["previous_sha"],
                 "TARGET_SHA": target_sha,
                 "RELEASE_DATE": outputs["release_date"],
-                "GITHUB_REPOSITORY": "Artic0din/devkit",
+                "GITHUB_REPOSITORY": "threadalus/devkit",
             }
             changelog_run = subprocess.run(
                 ["bash", "-euo", "pipefail", "-c", changelog_script],
@@ -1233,8 +1233,8 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
 
             committed = git(origin, "show", "refs/heads/main:CHANGELOG.md")
             self.assertIn(f"## [0.2.0] - {outputs['release_date']}", committed)
-            self.assertIn("### Features\n\n- **Fleet**: Add skew report ([#5](https://github.com/Artic0din/devkit/pull/5), [`", committed)
-            self.assertIn("### Fixes\n\n- Stop a crash ([#6](https://github.com/Artic0din/devkit/pull/6), [`", committed)
+            self.assertIn("### Features\n\n- **Fleet**: Add skew report ([#5](https://github.com/threadalus/devkit/pull/5), [`", committed)
+            self.assertIn("### Fixes\n\n- Stop a crash ([#6](https://github.com/threadalus/devkit/pull/6), [`", committed)
             self.assertIn("### Documentation\n\n- Mention (#12) in passing ([`", committed)
             self.assertNotIn("See which fleet hosts", committed, "CHANGELOG.md stays the technical commit record")
             self.assertNotIn("/compare/", committed)
@@ -1314,7 +1314,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
             guard_ok = subprocess.run(
                 ["bash", "-euo", "pipefail", "-c", build_guard_script],
                 cwd=work,
-                env={**base_env, "GITHUB_REPOSITORY": "Artic0din/devkit", "TARGET_SHA": tip_sha},
+                env={**base_env, "GITHUB_REPOSITORY": "threadalus/devkit", "TARGET_SHA": tip_sha},
                 capture_output=True,
                 text=True,
             )
@@ -1322,7 +1322,7 @@ class ReleaseWorkflowChangelogRangeTest(unittest.TestCase):
             guard_failed_tip = subprocess.run(
                 ["bash", "-euo", "pipefail", "-c", build_guard_script],
                 cwd=work,
-                env={**base_env, "GITHUB_REPOSITORY": "Artic0din/devkit", "TARGET_SHA": tip_sha, "TIP_RUN_STATE": "failure"},
+                env={**base_env, "GITHUB_REPOSITORY": "threadalus/devkit", "TARGET_SHA": tip_sha, "TIP_RUN_STATE": "failure"},
                 capture_output=True,
                 text=True,
             )
@@ -1350,7 +1350,7 @@ class ReleaseWorkflowPrepareTest(unittest.TestCase):
         gh_stub = stub_bin / "gh"
         gh_stub.write_text(
             "#!/usr/bin/env bash\n"
-            'if [[ "${1:-}" == "api" && "${2:-}" == repos/Artic0din/devkit/releases ]]; then cat "${PUBLISHED_TAGS}"; exit 0; fi\n'
+            'if [[ "${1:-}" == "api" && "${2:-}" == repos/threadalus/devkit/releases ]]; then cat "${PUBLISHED_TAGS}"; exit 0; fi\n'
             'echo "unexpected gh call: $*" >&2\n'
             "exit 1\n",
             encoding="utf-8",
@@ -1365,7 +1365,7 @@ class ReleaseWorkflowPrepareTest(unittest.TestCase):
             "GIT_AUTHOR_EMAIL": "test@example.com",
             "GIT_COMMITTER_NAME": "Test",
             "GIT_COMMITTER_EMAIL": "test@example.com",
-            "GITHUB_REPOSITORY": "Artic0din/devkit",
+            "GITHUB_REPOSITORY": "threadalus/devkit",
             "PUBLISHED_TAGS": str(self.published),
         }
         self.repo.mkdir()

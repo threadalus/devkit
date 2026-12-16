@@ -685,11 +685,11 @@ class TemplateTests(unittest.TestCase):
         repositories = [line.strip().split(": ", 1)[1] for line in workflow.splitlines()
                         if line.strip().startswith("repository: ")]
         self.assertTrue(repositories)
-        self.assertEqual(set(repositories), {"Artic0din/devkit"})
+        self.assertEqual(set(repositories), {"threadalus/devkit"})
         caller = (root / "templates/github/workflows/issue-triage.yml").read_text()
         calls = [line.strip().split(": ", 1)[1] for line in caller.splitlines()
-                 if line.strip().startswith("uses: Artic0din/")]
-        self.assertEqual(calls, ["Artic0din/devkit/.github/workflows/issue-triage.yml@main"])
+                 if line.strip().startswith("uses: threadalus/")]
+        self.assertEqual(calls, ["threadalus/devkit/.github/workflows/issue-triage.yml@main"])
 
     def test_forms_leave_the_pending_label_to_the_workflow(self) -> None:
         forms = sorted((Path(__file__).parent.parent / "templates/github/ISSUE_TEMPLATE").glob("*.yml"))
@@ -762,8 +762,8 @@ class LocalRunnerTests(unittest.TestCase):
         self.assertEqual(triage.marker_logins({}), {BOT.lower()})
         self.assertEqual(triage.marker_logins({"TRIAGE_MARKER_LOGINS": " , "}), {BOT.lower()})
         self.assertEqual(
-            triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, Artic0din , "}),
-            {BOT.lower(), "artic0din"},
+            triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, threadalus , "}),
+            {BOT.lower(), "threadalus"},
         )
 
     def test_comment_on_failure_env_parsing(self) -> None:
@@ -774,14 +774,14 @@ class LocalRunnerTests(unittest.TestCase):
                 self.assertFalse(triage.comment_on_failure_enabled({"TRIAGE_COMMENT_ON_FAILURE": off}))
 
     def test_configured_owner_login_is_trusted_case_insensitively_while_strangers_are_not(self) -> None:
-        trusted = triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, artic0din"})
+        trusted = triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, threadalus"})
         gh = FakeGitHub()
         gh.add_issue(1, ["bug"])
-        gh.add_comment(1, "<!-- agent-triage status=done outcome=wontfix -->", "Artic0din")
+        gh.add_comment(1, "<!-- agent-triage status=done outcome=wontfix -->", "threadalus")
         self.assertFalse(triage.gate(gh, 1, LABELS, trusted_logins=trusted)[0])
 
         gh.add_issue(2, ["needs-triage", "ready-for-agent"])
-        gh.add_comment(2, "<!-- agent-triage status=done outcome=ready-for-agent -->", "ARTIC0DIN")
+        gh.add_comment(2, "<!-- agent-triage status=done outcome=ready-for-agent -->", "THREADALUS")
         self.assertFalse(triage.gate(gh, 2, LABELS, trusted_logins=trusted)[0])
         self.assertEqual(gh.labels_of(2), ["ready-for-agent"])
 
@@ -790,7 +790,7 @@ class LocalRunnerTests(unittest.TestCase):
         self.assertTrue(triage.gate(gh, 3, LABELS, trusted_logins=trusted)[0])
 
     def test_incomplete_maintainer_markers_are_ignored(self) -> None:
-        trusted = {BOT, "Artic0din"}
+        trusted = {BOT, "threadalus"}
         malformed = (
             "<!-- agent-triage status=done -->\nmaintainer note",
             "<!-- agent-triage status=done outcome=ready-for-agent\nnot closed",
@@ -801,22 +801,22 @@ class LocalRunnerTests(unittest.TestCase):
             with self.subTest(body=body):
                 gh = FakeGitHub()
                 gh.add_issue(idx, [])
-                gh.add_comment(idx, body, "Artic0din")
+                gh.add_comment(idx, body, "threadalus")
                 self.assertTrue(triage.gate(gh, idx, LABELS, trusted_logins=trusted)[0])
                 context = triage.build_context(gh, idx, trusted_logins=trusted)
                 self.assertEqual([c["body"] for c in context["issue"]["comments"]], [body])
 
         gh = FakeGitHub()
         gh.add_issue(9, ["needs-triage", "ready-for-agent"])
-        gh.add_comment(9, "<!-- agent-triage status=done outcome=ready-for-agent", "Artic0din")
+        gh.add_comment(9, "<!-- agent-triage status=done outcome=ready-for-agent", "threadalus")
         self.assertFalse(triage.gate(gh, 9, LABELS, trusted_logins=trusted)[0])
         self.assertEqual(gh.labels_of(9), ["needs-triage", "ready-for-agent"])
 
     def test_context_and_apply_recognise_configured_marker_login_case_insensitively(self) -> None:
-        trusted = triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, artic0din"})
+        trusted = triage.marker_logins({"TRIAGE_MARKER_LOGINS": f"{BOT}, threadalus"})
         gh = FakeGitHub()
         gh.add_issue(1, ["needs-triage"])
-        gh.add_comment(1, "<!-- agent-triage status=done outcome=needs-info -->\nold", "Artic0din")
+        gh.add_comment(1, "<!-- agent-triage status=done outcome=needs-info -->\nold", "threadalus")
         gh.add_comment(1, "extra detail", "reporter")
         context = triage.build_context(gh, 1, trusted_logins=trusted)
         self.assertEqual([c["body"] for c in context["issue"]["comments"]], ["extra detail"])
@@ -860,12 +860,12 @@ class LocalRunnerTests(unittest.TestCase):
         self.assertEqual(gh.comments(1), [])
 
     def test_no_failure_comment_restores_prior_marker_when_label_fails(self) -> None:
-        trusted = {BOT, "Artic0din"}
+        trusted = {BOT, "threadalus"}
         gh = FakeGitHub()
         gh.repo_labels = {"needs-triage"}
         gh.add_issue(1, ["needs-triage"])
         original = "<!-- agent-triage status=done outcome=needs-info -->\nprevious triage"
-        gh.add_comment(1, original, "Artic0din")
+        gh.add_comment(1, original, "threadalus")
         self.assertEqual(
             triage.apply(gh, 1, LABELS, result("ready-for-agent"), "success", "", "the global playbook",
                          trusted_logins=trusted, comment_on_failure=False),
@@ -926,13 +926,13 @@ class LocalRunnerTests(unittest.TestCase):
                     self.assertTrue(gh.comments(1)[0]["body"].startswith("<!-- agent-triage status=done outcome=ready-for-agent -->"))
 
     def test_failed_restore_rollback_preserves_existing_comment_id_across_retries(self) -> None:
-        trusted = {BOT, "Artic0din"}
+        trusted = {BOT, "threadalus"}
         for next_mode in ("still-missing-label", "invalid-result", "succeeds"):
             with self.subTest(next_mode=next_mode):
                 gh = FakeGitHub()
                 gh.repo_labels = {"needs-triage"}
                 gh.add_issue(1, ["needs-triage"])
-                gh.add_comment(1, "<!-- agent-triage status=done outcome=needs-info -->\nold", "Artic0din")
+                gh.add_comment(1, "<!-- agent-triage status=done outcome=needs-info -->\nold", "threadalus")
                 original_id = gh.comments(1)[0]["id"]
                 real_update = gh.update_comment
                 calls = {"n": 0}
@@ -1025,23 +1025,23 @@ class LocalRunnerTests(unittest.TestCase):
         gh = FakeGitHub()
         gh.repo_labels = {"bug"}
         gh.add_issue(1, ["bug"])
-        gh.add_comment(1, "<!-- agent-triage status=done outcome=wontfix -->", "Artic0din")
+        gh.add_comment(1, "<!-- agent-triage status=done outcome=wontfix -->", "threadalus")
         gh.add_issue(2, [])
         gh.add_issue(3, ["needs-triage"])
-        gh.add_comment(3, "<!-- agent-triage status=done outcome=needs-info -->\nold", "Artic0din")
+        gh.add_comment(3, "<!-- agent-triage status=done outcome=needs-info -->\nold", "threadalus")
         gh.add_comment(3, "extra detail", "reporter")
 
         with tempfile.TemporaryDirectory() as tmp:
             out_path = os.path.join(tmp, "github-output.txt")
             ctx_path = os.path.join(tmp, "context.json")
             base_env = {
-                "TRIAGE_MARKER_LOGINS": f"{BOT}, artic0din",
+                "TRIAGE_MARKER_LOGINS": f"{BOT}, threadalus",
                 "TRIAGE_COMMENT_ON_FAILURE": "0",
                 "GITHUB_OUTPUT": out_path,
             }
             with mock.patch.object(triage, "GitHub", return_value=gh):
                 with mock.patch.dict(os.environ, base_env, clear=False):
-                    # Issue #1: trusted Artic0din done marker with pending absent skips cleanly.
+                    # Issue #1: trusted threadalus done marker with pending absent skips cleanly.
                     self.assertEqual(triage.main(["gate", "--repo", "o/r", "--issue", "1"]), 0)
                     self.assertIn("run=false", Path(out_path).read_text(encoding="utf-8"))
 
@@ -1049,7 +1049,7 @@ class LocalRunnerTests(unittest.TestCase):
                     self.assertEqual(triage.main(["gate", "--repo", "o/r", "--issue", "2"]), 1)
                     self.assertEqual(gh.comments(2), [])
 
-                    # Issue #3: context excludes Artic0din marker comment, and invalid apply leaves no failure comment.
+                    # Issue #3: context excludes threadalus marker comment, and invalid apply leaves no failure comment.
                     self.assertEqual(triage.main(["context", "--repo", "o/r", "--issue", "3", "--out", ctx_path]), 0)
                     ctx = json.loads(Path(ctx_path).read_text(encoding="utf-8"))
                     self.assertEqual([c["body"] for c in ctx["issue"]["comments"]], ["extra detail"])

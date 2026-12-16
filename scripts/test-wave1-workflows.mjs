@@ -977,7 +977,7 @@ const silo = await import(pathToFileURL(path.join(repoRoot, "workflows/t3/silo-c
 
   // Verify 501-PR search paginates past page 25 (preserves 1000-PR coverage at 20 PRs/page)
   let pageCalls = 0;
-  const pagedRes = prSweep.fetchOpenPrsForOwners(["Artic0din"], (args) => {
+  const pagedRes = prSweep.fetchOpenPrsForOwners(["threadalus"], (args) => {
     pageCalls += 1;
     const cursorArg = args.find((a) => a.startsWith("cursor="));
     const pageIndex = cursorArg ? Number(cursorArg.slice("cursor=".length)) : 0;
@@ -988,14 +988,14 @@ const silo = await import(pathToFileURL(path.join(repoRoot, "workflows/t3/silo-c
       return {
         number: num,
         title: `PR ${num}`,
-        url: `https://github.com/Artic0din/demo/pull/${num}`,
+        url: `https://github.com/threadalus/demo/pull/${num}`,
         isDraft: false,
         updatedAt: "2026-12-08T00:00:00Z",
         headRefOid: `sha${num}`,
         mergeStateStatus: "CLEAN",
         reviewDecision: null,
-        author: { login: "Artic0din" },
-        repository: { nameWithOwner: "Artic0din/demo" },
+        author: { login: "threadalus" },
+        repository: { nameWithOwner: "threadalus/demo" },
         reviewThreads: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] },
         commits: {
           nodes: [

@@ -1054,9 +1054,9 @@ class ProjectOverrideTest(FleetTestCase):
         con.close()
 
     def test_project_overrides_translate_across_project_ids_and_unmapped_ones_stay(self):
-        molt = "https://github.com/Artic0din/Molt.git"
+        molt = "https://github.com/threadalus/Molt.git"
         self.add_project("max", "m-molt", molt)
-        self.add_project("rex", "r-molt", "git@github.com:Artic0din/Molt.git")
+        self.add_project("rex", "r-molt", "git@github.com:threadalus/Molt.git")
         self.add_project("ace", "a-molt", molt)
         self.add_project("ace", "a-local", None)
         scripts = [{"id": "setup", "command": "uv sync"}]
@@ -1070,7 +1070,7 @@ class ProjectOverrideTest(FleetTestCase):
 
         rc, out = self.fleet.sync(apply=False)
         self.assertIn("ace\tsettings.json\tprojectScriptOverrides/a-local\tunmapped, stays on ace", out)
-        self.assertIn("rex\tsettings.json\tprojectSettingsOverrides/github.com/artic0din/molt\tfrom max", out)
+        self.assertIn("rex\tsettings.json\tprojectSettingsOverrides/github.com/threadalus/molt\tfrom max", out)
         self.assertEqual(self.fleet.sync()[0], 0)
 
         self.assertEqual(self.fleet.get("rex", "settings.json"), {
@@ -1090,7 +1090,7 @@ class ProjectOverrideTest(FleetTestCase):
 
 
     def molt_fleet(self):
-        molt = "https://github.com/Artic0din/Molt.git"
+        molt = "https://github.com/threadalus/Molt.git"
         for host in sync.FLEET:
             self.add_project(host, f"{host[0]}-molt", molt)
             self.fleet.put(host, "settings.json", {
@@ -1124,7 +1124,7 @@ class ProjectOverrideTest(FleetTestCase):
                              {f"{host[0]}-molt": {"defaultAutoPull": False}})
 
     def test_a_rebound_project_id_joins_then_takes_the_fleet_override(self):
-        molt = "https://github.com/Artic0din/Molt.git"
+        molt = "https://github.com/threadalus/Molt.git"
         old, new = {"defaultAutoPull": True}, {"defaultAutoPull": False}
         for matching in (False, True):  # the new checkout has no override, or one equal to the synced one
             with self.subTest(matching=matching):
@@ -1154,7 +1154,7 @@ class ProjectOverrideTest(FleetTestCase):
 
     def test_one_project_whose_git_times_out_does_not_hide_the_others(self):
         self.molt_fleet()
-        self.add_project("ace", "a-bad", "https://github.com/Artic0din/bad.git")
+        self.add_project("ace", "a-bad", "https://github.com/threadalus/bad.git")
         self.fleet.inject["ace", "read"] = '''
 _real_git = git
 def git(root, *args):
@@ -1164,7 +1164,7 @@ def git(root, *args):
 '''
         self.fleet.edit("max", "settings.json", T0 + 200, projectSettingsOverrides={"m-molt": {"defaultAutoPull": True}})
         rc, out = self.fleet.sync(apply=False)
-        self.assertIn("ace\tsettings.json\tprojectSettingsOverrides/github.com/artic0din/molt\tfrom max", out)
+        self.assertIn("ace\tsettings.json\tprojectSettingsOverrides/github.com/threadalus/molt\tfrom max", out)
 
 
 class HelpersTest(unittest.TestCase):
@@ -1183,10 +1183,10 @@ class HelpersTest(unittest.TestCase):
         self.assertIn("macbook-pro", err.getvalue())
 
     def test_canonical_repo_key_normalizes_https_and_ssh_remotes(self):
-        self.assertEqual(sync.canonical_repo_key("https://github.com/Artic0din/Molt.git"), "github.com/artic0din/molt")
-        self.assertEqual(sync.canonical_repo_key("https://github.com:443/Artic0din/Molt.git"), "github.com/artic0din/molt")
-        self.assertEqual(sync.canonical_repo_key("git@github.com:Plaintext-Lab/Pulse.git"), "github.com/plaintext-lab/pulse")
-        self.assertEqual(sync.canonical_repo_key("ssh://git@github.com:22/Artic0din/devkit/"), "github.com/artic0din/devkit")
+        self.assertEqual(sync.canonical_repo_key("https://github.com/threadalus/Molt.git"), "github.com/threadalus/molt")
+        self.assertEqual(sync.canonical_repo_key("https://github.com:443/threadalus/Molt.git"), "github.com/threadalus/molt")
+        self.assertEqual(sync.canonical_repo_key("git@github.com:Metisary/Pulse.git"), "github.com/metisary/pulse")
+        self.assertEqual(sync.canonical_repo_key("ssh://git@github.com:22/threadalus/devkit/"), "github.com/threadalus/devkit")
         self.assertEqual(sync.canonical_repo_key("ssh://git@altssh.gitlab.com:443/org/repo.git"), "gitlab.com/org/repo")
         self.assertNotEqual(
             sync.canonical_repo_key("alice@git.internal:app.git"),
@@ -1198,15 +1198,15 @@ class HelpersTest(unittest.TestCase):
 
     def test_resolve_project_keys_prefers_primary_checkout_and_skips_ambiguous_clones(self):
         rows = [
-            ("max-molt", "/Users/r/Projects/Molt", "https://github.com/Artic0din/Molt"),
-            ("wt-molt", "/Users/r/Enviroment/worktrees/molt/feat", "https://github.com/Artic0din/Molt.git"),
-            ("dup-1", "/Users/r/Projects/app-a", "https://github.com/Artic0din/app"),
-            ("dup-2", "/Users/r/Projects/app-b", "https://github.com/Artic0din/app"),
-            ("wt-only", "/Users/r/Enviroment/worktrees/solo/branch", "https://github.com/Artic0din/solo"),
+            ("max-molt", "/Users/r/Projects/Molt", "https://github.com/threadalus/Molt"),
+            ("wt-molt", "/Users/r/Enviroment/worktrees/molt/feat", "https://github.com/threadalus/Molt.git"),
+            ("dup-1", "/Users/r/Projects/app-a", "https://github.com/threadalus/app"),
+            ("dup-2", "/Users/r/Projects/app-b", "https://github.com/threadalus/app"),
+            ("wt-only", "/Users/r/Enviroment/worktrees/solo/branch", "https://github.com/threadalus/solo"),
         ]
         self.assertEqual(
             sync.resolve_project_keys(rows),
-            {"github.com/artic0din/molt": "max-molt", "github.com/artic0din/solo": "wt-only"},
+            {"github.com/threadalus/molt": "max-molt", "github.com/threadalus/solo": "wt-only"},
         )
 
 
