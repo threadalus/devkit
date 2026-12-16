@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 <!-- changelog:releases -->
 
+## [0.30.3] - 2026-12-16
+
+### Fixes
+
+- **GitHub**: Use the renamed GitHub owners ([#176](https://github.com/threadalus/devkit/pull/176), [`edd5389b`](https://github.com/threadalus/devkit/commit/edd5389b))
+
 ## [0.30.2] - 2026-12-09
 
 ### Fixes
