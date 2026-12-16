@@ -51,7 +51,7 @@ def main() -> int:
         tmp = Path(td).resolve()
 
         # 1. Own-repo open PR with unresolved thread -> blocks (exit 2)
-        own_repo = make_repo(tmp / "own", "https://github.com/Artic0din/demo.git", "feat/work")
+        own_repo = make_repo(tmp / "own", "https://github.com/threadalus/demo.git", "feat/work")
         open_pr = tmp / "open.json"
         open_pr.write_text(json.dumps({
             "number": 42,
@@ -84,7 +84,7 @@ def main() -> int:
         assert "already MERGED" in res_merged.stderr, res_merged.stderr
 
         # 4. Default branch (main) -> allows stop (exit 0)
-        main_repo = make_repo(tmp / "main-only", "https://github.com/Artic0din/demo.git", "main")
+        main_repo = make_repo(tmp / "main-only", "https://github.com/threadalus/demo.git", "main")
         res_main = run_hook({"cwd": str(main_repo), "stop_hook_active": False}, {"PR_CLOSEOUT_GUARD_PR_JSON": str(open_pr)})
         assert res_main.returncode == 0, res_main.stderr
 
@@ -94,7 +94,7 @@ def main() -> int:
         assert res_third.returncode == 0, res_third.stderr
 
         # 6. Own-repo feature branch with committed changes ahead of main and no PR yet -> blocks (exit 2)
-        unpushed_repo = make_repo(tmp / "unpushed", "https://github.com/Artic0din/demo.git", "fix/code-hotspots-js-ts")
+        unpushed_repo = make_repo(tmp / "unpushed", "https://github.com/threadalus/demo.git", "fix/code-hotspots-js-ts")
         (unpushed_repo / "fix.txt").write_text("fixed\n")
         git(unpushed_repo, "add", "fix.txt")
         git(unpushed_repo, "commit", "-m", "fix: hotspot")
@@ -135,7 +135,7 @@ def main() -> int:
         assert "new local commit" in res_reused.stderr and "delete local/remote branch" not in res_reused.stderr, res_reused.stderr
 
         # 11. Custom default branch (origin/HEAD -> develop) -> allows stop (exit 0)
-        dev_repo = make_repo(tmp / "dev", "https://github.com/Artic0din/demo.git", "develop")
+        dev_repo = make_repo(tmp / "dev", "https://github.com/threadalus/demo.git", "develop")
         dev_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(dev_repo), text=True, capture_output=True).stdout.strip()
         git(dev_repo, "update-ref", "refs/remotes/origin/develop", dev_head)
         git(dev_repo, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/develop")

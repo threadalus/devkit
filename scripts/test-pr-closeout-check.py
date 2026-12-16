@@ -26,7 +26,7 @@ def git(cwd: Path, *args: str) -> str:
     return res.stdout.strip()
 
 
-def make_repo(root: Path, remote_url: str = "https://github.com/Artic0din/demo.git") -> tuple[Path, Path]:
+def make_repo(root: Path, remote_url: str = "https://github.com/threadalus/demo.git") -> tuple[Path, Path]:
     bare = root / "remote.git"
     bare.mkdir(parents=True)
     git(bare, "init", "--bare", "-b", "main")
@@ -65,7 +65,7 @@ def test_open_pr_gates() -> None:
                 {"__typename": "CheckRun", "name": "ci", "status": "COMPLETED", "conclusion": "SUCCESS"}
             ]}}}}]},
         })
-        res = run([sys.executable, str(SCRIPT), "--repo", "Artic0din/demo", "--pr-json", str(pr_unresolved), "--no-remote", "--json"])
+        res = run([sys.executable, str(SCRIPT), "--repo", "threadalus/demo", "--pr-json", str(pr_unresolved), "--no-remote", "--json"])
         assert res.returncode == 1, res.stdout + res.stderr
         payload = json.loads(res.stdout)
         assert any("unresolved review thread" in b for b in payload["blockers"]), payload
@@ -80,7 +80,7 @@ def test_open_pr_gates() -> None:
             "reviewThreads": {"nodes": [{"isResolved": True, "isOutdated": False}]},
             "commits": {"nodes": []},
         })
-        res = run([sys.executable, str(SCRIPT), "--repo", "Artic0din/demo", "--pr-json", str(pr_behind), "--no-remote", "--json"])
+        res = run([sys.executable, str(SCRIPT), "--repo", "threadalus/demo", "--pr-json", str(pr_behind), "--no-remote", "--json"])
         assert res.returncode == 1, res.stdout + res.stderr
         payload = json.loads(res.stdout)
         assert any("BEHIND" in b for b in payload["blockers"]), payload
@@ -97,7 +97,7 @@ def test_open_pr_gates() -> None:
                 {"__typename": "CheckRun", "name": "ci", "status": "COMPLETED", "conclusion": "SUCCESS"}
             ]}}}}]},
         })
-        res = run([sys.executable, str(SCRIPT), "--repo", "Artic0din/demo", "--pr-json", str(pr_ready), "--no-remote", "--json"])
+        res = run([sys.executable, str(SCRIPT), "--repo", "threadalus/demo", "--pr-json", str(pr_ready), "--no-remote", "--json"])
         assert res.returncode == 1, res.stdout + res.stderr
         payload = json.loads(res.stdout)
         assert any("squash-merge" in b for b in payload["blockers"]), payload
@@ -178,7 +178,7 @@ def test_merged_cleanup_and_safety() -> None:
         outside = tmp / "outside-dir"
         outside.mkdir()
         res_bad = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--pr-json", str(pr_merged), "--scratch", str(outside)],
             env=env,
         )
@@ -196,7 +196,7 @@ def test_merged_cleanup_and_safety() -> None:
             "commits": {"nodes": []},
         })
         res_open_apply = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_open), "--no-remote", "--apply", "--json"],
             env=env,
@@ -227,7 +227,7 @@ def test_merged_cleanup_and_safety() -> None:
             "commits": {"nodes": []},
         })
         res_mismatch = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_mismatch), "--no-remote", "--apply", "--json"],
             env=env,
@@ -239,7 +239,7 @@ def test_merged_cleanup_and_safety() -> None:
         # 2. Safety: dirty worktree is NEVER deleted even with --apply, and task scratch is preserved too
         (wt_path / "untracked.txt").write_text("keep me\n")
         res_dirty = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_merged), "--no-remote", "--apply", "--json"],
             env=env,
@@ -251,7 +251,7 @@ def test_merged_cleanup_and_safety() -> None:
 
         # 3. Check mode (without --apply) reports leftovers and exits 1
         res_check = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_merged), "--json"],
             env=env,
@@ -262,7 +262,7 @@ def test_merged_cleanup_and_safety() -> None:
 
         # 4. Apply mode removes clean worktree, local branch, remote branch, and task scratch -> exits 0
         res_apply = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_merged), "--apply", "--json"],
             env=env,
@@ -275,7 +275,7 @@ def test_merged_cleanup_and_safety() -> None:
 
         # 5. Re-running check mode now passes with exit 0 (idempotent)
         res_clean = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--worktree", str(wt_path), "--scratch", str(task_scratch),
              "--pr-json", str(pr_merged), "--json"],
             env=env,
@@ -286,7 +286,7 @@ def test_merged_cleanup_and_safety() -> None:
         # 6. Remote lookup failure blocks closeout instead of passing silently
         git(repo, "remote", "set-url", "origin", str(tmp / "nonexistent-remote.git"))
         res_remote_err = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--pr-json", str(pr_merged), "--json"],
             env=env,
         )
@@ -301,7 +301,7 @@ def test_merged_cleanup_and_safety() -> None:
         link_scratch = scratch_root / "claude" / "link-task"
         link_scratch.symlink_to(real_target)
         res_link = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--branch", "feat/demo", "--scratch", str(link_scratch),
              "--pr-json", str(pr_merged), "--no-remote", "--apply", "--json"],
             env=env,
@@ -322,7 +322,7 @@ def test_merged_cleanup_and_safety() -> None:
             "commits": {"nodes": []},
         })
         res_from_main = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--pr-json", str(pr_from_main), "--no-remote", "--json"],
             env=env,
         )
@@ -342,7 +342,7 @@ def test_merged_cleanup_and_safety() -> None:
             "commits": {"nodes": []},
         })
         res_fork_main = run(
-            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            [sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
              "--pr-json", str(pr_fork_main), "--no-remote", "--apply", "--json"],
             env=env,
         )
@@ -388,7 +388,7 @@ def test_unmerged_local_branch_refused() -> None:
             "commits": {"nodes": []},
         })
         res = run([
-            sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "Artic0din/demo",
+            sys.executable, str(SCRIPT), "--cwd", str(repo), "--repo", "threadalus/demo",
             "--branch", "feat/unmerged", "--pr-json", str(pr_merged_other),
             "--no-remote", "--apply", "--json",
         ])

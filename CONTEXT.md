@@ -49,7 +49,7 @@ A repository-specific label explicitly declared in the label manifest because ac
 _Avoid_: Preserved label, legacy label
 
 **In-scope repository**:
-An active, non-fork repository owned by `Artic0din` or the `Plaintext-Lab` organisation, including private repositories and excluding archived repositories.
+An active, non-fork repository owned by `threadalus` or the `Metisary` organisation, including private repositories and excluding archived repositories.
 _Avoid_: All repositories, managed repository
 
 **Label manifest**:

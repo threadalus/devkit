@@ -36,7 +36,7 @@ hard rules and links here; tool-specific items migrate into the owning skill ove
 - Audience/destination unclear: ask before external send. Confidentiality alone no block on internal research/answers.
 - Synthetic proof screenshots/recordings: pre-approved for the task's already-authorized PR/issue or explicitly requested destination, on any host. Inspect the full capture for incidental secrets, real/private data, internal identifiers, or unrelated desktop content. Verified synthetic-only captures need no device-classification or repeat upload-approval question. Real/mixed/uncertain content and unrelated destinations are not covered.
 - Other image/screenshot uploads: first verify destination approval. Personal device: user-requested destination okay, external-disclosure rules still apply. Work device: external upload default deny; need explicit content + destination approval for device/data class. Never send possibly confidential/internal image to social media, public image host, or unapproved AI/vision service. Device/sensitivity/approval unclear: stop + ask. Local-only processing okay.
-- GitHub repos: push/write as `Artic0din`.
+- GitHub repos: push/write as `threadalus`.
 
 ## Routing
 

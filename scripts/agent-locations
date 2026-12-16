@@ -165,7 +165,7 @@ if os.path.isfile(gitconfig):
         if not uname or not uemail:
             git_msg = "WARN  ~/.gitconfig missing user.name or user.email"
         elif uname == "ArticOdin":
-            git_msg = "WARN  ~/.gitconfig user.name has letter-O typo 'ArticOdin' (expected 'Artic0din')"
+            git_msg = "WARN  ~/.gitconfig user.name has letter-O typo 'ArticOdin' (expected 'threadalus')"
         else:
             git_msg = f"ok    ~/.gitconfig user={uname} <{uemail}>"
     except (OSError, subprocess.SubprocessError):

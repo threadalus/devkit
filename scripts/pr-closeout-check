@@ -26,7 +26,7 @@ import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-DEFAULT_OWN_OWNERS = {"artic0din", "metisary"}
+DEFAULT_OWN_OWNERS = {"threadalus", "metisary"}
 _SWEEP_MOD = None
 
 
